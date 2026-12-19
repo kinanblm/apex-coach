@@ -1,114 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10b981">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ApexCoach">
   <title>Apex Coach — AI Training</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">APEX<span>COACH</span></div>
-    <button id="settingsBtn" class="icon-btn" title="API Key Settings">⚙️</button>
+    <div class="brand">APEXCOACH</div>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
   </header>
 
   <main class="container">
-    <!-- TAB 1: PROFILE -->
+    <!-- Profile / Plan Generator Tab -->
     <section id="tab-profile" class="tab active">
-      <h1>Build Your Profile</h1>
-      <p class="subtitle">Tell the coach your stats and any limits so it can build the right sport, diet, and weekly split.</p>
+      <div class="card">
+        <h2>Build Your Training Blueprint</h2>
+        <p class="muted">Enter your stats and goals so Apex Coach can tailor your sport, safety guardrails, diet, and weekly schedule.</p>
 
-      <form id="profileForm" class="card">
-        <div class="grid-2">
-          <label>
-            Age
-            <input type="number" id="age" placeholder="e.g. 16" required />
-          </label>
-          <label>
-            Gender
-            <select id="gender">
+        <form id="profileForm" class="form-grid">
+          <div class="form-row">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="10" max="100" placeholder="e.g. 17" required>
+          </div>
+
+          <div class="form-row">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="" disabled selected>Select...</option>
               <option value="Male">Male</option>
               <option value="Female">Female</option>
               <option value="Other">Other</option>
             </select>
-          </label>
-        </div>
+          </div>
 
-        <div class="grid-2">
-          <label>
-            Height (cm)
-            <input type="number" id="height" placeholder="e.g. 178" required />
-          </label>
-          <label>
-            Weight (kg)
-            <input type="number" id="weight" placeholder="e.g. 70" required />
-          </label>
-        </div>
+          <div class="form-row">
+            <label for="height">Height (cm)</label>
+            <input id="height" name="height" type="number" min="100" max="250" placeholder="e.g. 175" required>
+          </div>
 
-        <label>
-          Main Goal
-          <select id="goal">
-            <option value="Build muscle & strength">Build muscle & strength</option>
-            <option value="Lose fat & get lean">Lose fat & get lean</option>
-            <option value="Martial arts / fighting conditioning">Martial arts / fighting conditioning</option>
-            <option value="Flexibility, recovery & mobility">Flexibility, recovery & mobility</option>
-            <option value="General fitness & stamina">General fitness & stamina</option>
-          </select>
-        </label>
+          <div class="form-row">
+            <label for="weight">Weight (kg)</label>
+            <input id="weight" name="weight" type="number" min="30" max="250" step="0.1" placeholder="e.g. 68" required>
+          </div>
 
-        <label>
-          Experience Level
-          <select id="level">
-            <option value="Beginner">Beginner</option>
-            <option value="Intermediate">Intermediate</option>
-            <option value="Advanced">Advanced</option>
-          </select>
-        </label>
+          <div class="form-row">
+            <label for="goal">Main Goal</label>
+            <select id="goal" name="goal" required>
+              <option value="" disabled selected>Choose goal...</option>
+              <option value="Build Muscle & Strength">Build Muscle &amp; Strength</option>
+              <option value="Fat Loss & Conditioning">Fat Loss &amp; Conditioning</option>
+              <option value="Athletic Performance & Speed">Athletic Performance &amp; Speed</option>
+              <option value="Combat / Martial Arts Fitness">Combat / Martial Arts Fitness</option>
+              <option value="General Health & Mobility">General Health &amp; Mobility</option>
+            </select>
+          </div>
 
-        <label>
-          Diseases, Injuries or Health Limits
-          <textarea id="health" rows="3" placeholder="e.g. Asthma, knee pain, lower back issues, or type 'None'"></textarea>
-        </label>
+          <div class="form-row">
+            <label for="level">Experience Level</label>
+            <select id="level" name="level" required>
+              <option value="" disabled selected>Choose level...</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
 
-        <button type="submit" class="btn-primary" id="generateBtn">Generate My Plan</button>
-      </form>
-    </section>
+          <div class="form-row full">
+            <label for="health">Injuries, Pain, or Health Notes</label>
+            <textarea id="health" name="health" rows="3" placeholder="Optional — e.g. knee discomfort, tight shoulders, no gym equipment..."></textarea>
+          </div>
 
-    <!-- TAB 2: PLAN -->
-    <section id="tab-plan" class="tab">
-      <h1>Your Program</h1>
-      <div id="planContent" class="card empty-state">
-        Fill out your profile first and tap <strong>Generate My Plan</strong> to get your custom sport pick, safety rules, diet, and Sunday–Saturday schedule.
+          <div class="form-row full">
+            <button id="generateBtn" class="btn-primary" type="submit">Generate My Plan</button>
+          </div>
+        </form>
       </div>
     </section>
 
-    <!-- TAB 3: CHAT -->
-    <section id="tab-chat" class="tab">
-      <div class="chat-box" id="chatBox"></div>
-      <form id="chatForm" class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="Tell coach what you did, are doing, or plan to do..." autocomplete="off" required />
-        <button type="submit" class="btn-send">Send</button>
-      </form>
+    <!-- Generated Plan Tab -->
+    <section id="tab-plan" class="tab">
+      <div id="planContent" class="plan-stack">
+        <div class="card">
+          <h2>No Plan Generated Yet</h2>
+          <p class="muted">Fill out your details in the <strong>Profile</strong> tab and tap <strong>Generate My Plan</strong> to create your personalized training and nutrition blueprint.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Coach Chat Tab -->
+    <section id="tab-coach" class="tab">
+      <div class="chat-shell">
+        <div id="chatBox" class="chat-box" aria-live="polite"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Tell coach what you did, are doing, or plan next..." autocomplete="off" required>
+          <button type="submit" class="btn-send">Send</button>
+        </form>
+      </div>
     </section>
   </main>
 
   <!-- Bottom Navigation -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="tab-profile">👤 Profile</button>
-    <button class="nav-btn" data-tab="tab-plan">📋 Plan</button>
-    <button class="nav-btn" data-tab="tab-chat">💬 Coach</button>
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-btn active" data-tab="tab-profile" type="button">
+      <span>👤</span>
+      <span>Profile</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-plan" type="button">
+      <span>📋</span>
+      <span>Plan</span>
+    </button>
+    <button class="nav-btn" data-tab="tab-coach" type="button">
+      <span>💬</span>
+      <span>Coach</span>
+    </button>
   </nav>
 
   <!-- Settings Modal -->
-  <div id="settingsModal" class="modal hidden">
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card">
-      <h2>AI Settings</h2>
-      <p class="subtitle">Paste a free Gemini API key from Google AI Studio to unlock real AI plans & chat. Leave blank to test in demo mode.</p>
-      <input type="password" id="apiKeyInput" placeholder="AIza..." />
-      <div class="grid-2" style="margin-top: 12px;">
-        <button id="saveKeyBtn" class="btn-primary">Save</button>
-        <button id="closeModalBtn" class="btn-secondary">Close</button>
+      <div class="modal-header">
+        <h3 id="settingsTitle">API Key Settings</h3>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
       </div>
+      <p class="muted">Paste your Google AI Studio Gemini API key to enable live coaching and plan generation. Leave blank to use demo mode.</p>
+      <div class="form-row">
+        <label for="apiKeyInput">Gemini API Key</label>
+        <input id="apiKeyInput" type="password" placeholder="AIza..." autocomplete="off">
+      </div>
+      <button id="saveKeyBtn" class="btn-primary" type="button">Save</button>
     </div>
   </div>
 
