@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Apex Coach — AI Training</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">APEX<span>COACH</span></div>
+    <button id="settingsBtn" class="icon-btn" title="API Key Settings">⚙️</button>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PROFILE -->
+    <section id="tab-profile" class="tab active">
+      <h1>Build Your Profile</h1>
+      <p class="subtitle">Tell the coach your stats and any limits so it can build the right sport, diet, and weekly split.</p>
+
+      <form id="profileForm" class="card">
+        <div class="grid-2">
+          <label>
+            Age
+            <input type="number" id="age" placeholder="e.g. 16" required />
+          </label>
+          <label>
+            Gender
+            <select id="gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            Height (cm)
+            <input type="number" id="height" placeholder="e.g. 178" required />
+          </label>
+          <label>
+            Weight (kg)
+            <input type="number" id="weight" placeholder="e.g. 70" required />
+          </label>
+        </div>
+
+        <label>
+          Main Goal
+          <select id="goal">
+            <option value="Build muscle & strength">Build muscle & strength</option>
+            <option value="Lose fat & get lean">Lose fat & get lean</option>
+            <option value="Martial arts / fighting conditioning">Martial arts / fighting conditioning</option>
+            <option value="Flexibility, recovery & mobility">Flexibility, recovery & mobility</option>
+            <option value="General fitness & stamina">General fitness & stamina</option>
+          </select>
+        </label>
+
+        <label>
+          Experience Level
+          <select id="level">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </label>
+
+        <label>
+          Diseases, Injuries or Health Limits
+          <textarea id="health" rows="3" placeholder="e.g. Asthma, knee pain, lower back issues, or type 'None'"></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary" id="generateBtn">Generate My Plan</button>
+      </form>
+    </section>
+
+    <!-- TAB 2: PLAN -->
+    <section id="tab-plan" class="tab">
+      <h1>Your Program</h1>
+      <div id="planContent" class="card empty-state">
+        Fill out your profile first and tap <strong>Generate My Plan</strong> to get your custom sport pick, safety rules, diet, and Sunday–Saturday schedule.
+      </div>
+    </section>
+
+    <!-- TAB 3: CHAT -->
+    <section id="tab-chat" class="tab">
+      <div class="chat-box" id="chatBox"></div>
+      <form id="chatForm" class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Tell coach what you did, are doing, or plan to do..." autocomplete="off" required />
+        <button type="submit" class="btn-send">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-profile">👤 Profile</button>
+    <button class="nav-btn" data-tab="tab-plan">📋 Plan</button>
+    <button class="nav-btn" data-tab="tab-chat">💬 Coach</button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>AI Settings</h2>
+      <p class="subtitle">Paste a free Gemini API key from Google AI Studio to unlock real AI plans & chat. Leave blank to test in demo mode.</p>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <div class="grid-2" style="margin-top: 12px;">
+        <button id="saveKeyBtn" class="btn-primary">Save</button>
+        <button id="closeModalBtn" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
